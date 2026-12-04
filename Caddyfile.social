@@ -1,0 +1,20 @@
+# Hermes AI Social Media Manager — Caddy site
+# Deploy this file to /etc/caddy/sites/social.caddy
+# Then run: sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+
+social.nurseicon.com.np {
+    reverse_proxy 127.0.0.1:8100 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    # Frontend is served by the API in production (static files)
+    # In development, frontend runs on 8101 — uncomment below:
+    # reverse_proxy 127.0.0.1:8101 {
+    #     header_up Host {host}
+    #     header_up X-Real-IP {remote_host}
+    #     header_up X-Forwarded-For {remote_host}
+    #     header_up X-Forwarded-Proto {scheme}
+    # }
+}
