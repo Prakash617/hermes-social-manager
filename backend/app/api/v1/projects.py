@@ -5,7 +5,7 @@ from app.core.database import SessionLocal, get_db
 from app import crud
 from app.schemas import ProjectCreate, ProjectResponse
 from app.models import User, Project, ProjectMember, Role
-from app.api.deps import get_current_active_user, require_role
+from app.api.v1.deps import get_current_active_user, require_role
 
 router = APIRouter()
 
