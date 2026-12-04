@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hermes Social Manager — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Login -->
+    <section id="view-login" class="view">
+      <div class="card">
+        <h1>Hermes Social Manager</h1>
+        <p>Sign in to manage your social media projects.</p>
+        <form id="form-login">
+          <div class="field">
+            <label>Username or email</label>
+            <input type="text" name="username" required placeholder="demo" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+        <p id="msg-login" class="msg error"></p>
+        <p class="hint">Demo: username <code>demo</code> / password <code>Demo12345</code></p>
+      </div>
+    </section>
+
+    <!-- App shell (hidden until logged in) -->
+    <section id="view-app" class="view app-shell" style="display:none">
+      <nav class="topbar">
+        <div class="brand">Hermes Social Manager</div>
+        <div class="user-info" id="user-info">Guest</div>
+        <button class="btn btn-outline" id="btn-logout">Sign out</button>
+      </nav>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <ul class="nav">
+            <li><button class="nav-link active" data-view="overview">Overview</button></li>
+            <li><button class="nav-link" data-view="projects">Projects</button></li>
+            <li><button class="nav-link" data-view="social-accounts">Social Accounts</button></li>
+          </ul>
+        </aside>
+
+        <main class="content">
+          <!-- Overview -->
+          <section id="overview" class="page active">
+            <h2>Overview</h2>
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-value" id="stat-projects">—</div><div class="stat-label">Projects</div></div>
+              <div class="stat-card"><div class="stat-value" id="stat-accounts">—</div><div class="stat-label">Social Accounts</div></div>
+              <div class="stat-card"><div class="stat-value" id="stat-posts">—</div><div class="stat-label">Posts</div></div>
+              <div class="stat-card"><div class="stat-value" id="stat-pending">—</div><div class="stat-label">Pending Approvals</div></div>
+            </div>
+            <div classWelcome-msg" id="welcome-msg">Welcome back.</div>
+          </section>
+
+          <!-- Projects -->
+          <section id="projects" class="page">
+            <div class="page-header">
+              <h2>Projects</h2>
+              <button class="btn btn-primary" id="btn-new-project">+ New Project</button>
+            </div>
+            <form id="form-project" class="card form-card" style="display:none">
+              <div class="field"><label>Project name</label><input type="text" name="name" required placeholder="My Brand"/></div>
+              <div class="field"><label>Slug</label><input type="text" name="slug" required placeholder="my-brand"/></div>
+              <div class="field"><label>Description</label><input type="text" name="description" placeholder="Optional"/></div>
+              <button type="submit" class="btn btn-primary">Create Project</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-project">Cancel</button>
+              <p id="msg-project" class="msg error"></p>
+            </form>
+            <table class="table">
+              <thead><tr><th>Name</th><th>Slug</th><th>Status</th><th>Created</th></tr></thead>
+              <tbody id="tbl-projects"></tbody>
+            </table>
+            <p id="msg-projects-empty" class="hint" style="display:none">No projects yet. Create one to get started.</p>
+          </section>
+
+          <!-- Social Accounts -->
+          <section id="social-accounts" class="page">
+            <div class="page-header">
+              <h2>Social Accounts</h2>
+              <button class="btn btn-primary" id="btn-new-account">+ Connect Account</button>
+            </div>
+            <div id="accounts-filter" class="card" style="display:none;margin-bottom:1rem">
+              <label>Select project</label>
+              <select id="sel-account-project"></select>
+            </div>
+            <table class="table">
+              <thead><tr><th>Platform</th><th>Account</th><th>Project</th><th>Status</th><th>Connected</th></tr></thead>
+              <tbody id="tbl-accounts"></tbody>
+            </table>
+            <p id="msg-accounts-empty" class="hint" style="display:none">No social accounts yet.</p>
+          </section>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
